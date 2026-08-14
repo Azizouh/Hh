@@ -1,0 +1,42 @@
+local player = game.Players.LocalPlayer
+local pg = player:WaitForChild("PlayerGui")
+
+local sg = Instance.new("ScreenGui")
+sg.Name = "CmdBar"
+sg.ResetOnSpawn = false
+sg.Parent = pg
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 400, 0, 45)
+frame.Position = UDim2.new(0.5, -200, 0.8, 0)
+frame.BackgroundColor3 = Color3.fromRGB(25, 20, 50)
+frame.Parent = sg
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = frame
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(140, 100, 255)
+stroke.Thickness = 1.5
+stroke.Parent = frame
+
+local box = Instance.new("TextBox")
+box.Size = UDim2.new(1, -20, 1, -10)
+box.Position = UDim2.new(0, 10, 0, 5)
+box.BackgroundTransparency = 1
+box.TextColor3 = Color3.fromRGB(255, 255, 255)
+box.PlaceholderText = "/CHROMA"
+box.PlaceholderColor3 = Color3.fromRGB(180, 160, 255)
+box.TextSize = 18
+box.Font = Enum.Font.GothamBold
+box.Parent = frame
+
+box.FocusLost:Connect(function(enter)
+	if enter and box.Text \~= "" then
+		print("الأمر المكتوب:", box.Text)
+		box.Text = ""
+	end
+end)
+
+print("المربع شغال")
